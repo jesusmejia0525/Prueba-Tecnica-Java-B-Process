@@ -1,0 +1,13 @@
+<mat-list>
+  <mat-list-item *ngFor="let task of tasks$ | async">
+    <app-task-item
+      [task]="task"
+      (delete)="onDelete($event)"
+      (toggle)="onToggle($event)"
+    ></app-task-item>
+  </mat-list-item>
+</mat-list>
+
+<p *ngIf="(tasks$ | async)?.length === 0" class="empty">
+  No hay tareas
+</p>

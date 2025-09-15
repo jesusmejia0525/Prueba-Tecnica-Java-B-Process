@@ -1,0 +1,15 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="task-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Tarea</mat-label>
+    <input matInput placeholder="Escribe una tarea" formControlName="title" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Descripción (opcional)</mat-label>
+    <input matInput placeholder="Descripción" formControlName="description" />
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+    Agregar
+  </button>
+</form>
